@@ -4,7 +4,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from app.database import engine, Base
-from app.routers import health
+from app.routers import health, posts, comments
 
 # Create database tables
 Base.metadata.create_all(bind=engine)
@@ -26,3 +26,5 @@ app.add_middleware(
 
 # Register routers
 app.include_router(health.router)
+app.include_router(posts.router, prefix="/api")
+app.include_router(comments.router, prefix="/api")
